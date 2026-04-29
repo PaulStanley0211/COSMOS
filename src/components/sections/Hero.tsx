@@ -43,9 +43,9 @@ export function Hero() {
           muted
           playsInline
           preload="auto"
-          className="w-full h-full object-cover opacity-60 scale-105"
-          initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, filter: 'blur(12px)' }}
-          animate={reduced ? { opacity: 0.6 } : { opacity: 0.6, scale: 1.05, filter: 'blur(0px)' }}
+          className="w-full h-full object-cover opacity-70"
+          initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1, filter: 'blur(8px)' }}
+          animate={reduced ? { opacity: 0.7 } : { opacity: 0.7, scale: 1, filter: 'blur(0px)' }}
           transition={{ duration: 1.2, ease: EASE_OVERSHOOT }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
