@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cosmos-void: #050505;
+    --cosmos-surface: #131313;
+    --cosmos-on-surface: #e5e2e1;
+    --cosmos-on-surface-variant: #c4c7c8;
+    --cosmos-primary: #ffffff;
+    --cosmos-secondary: #c0c1ff;
+    --cosmos-secondary-container: #3131c0;
+    --cosmos-outline: #8e9192;
+
+    --glass-base: rgba(255, 255, 255, 0.05);
+    --glass-elevated: rgba(255, 255, 255, 0.1);
+    --glass-hover: rgba(255, 255, 255, 0.18);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-border-light: rgba(255, 255, 255, 0.2);
+
+    --shadow-glow: 0 0 40px rgba(255, 255, 255, 0.3);
+    --shadow-glow-soft: 0 0 8px rgba(255, 255, 255, 0.5);
+  }
+
+  html,
+  body {
+    background-color: var(--cosmos-void);
+    color: var(--cosmos-on-surface);
+  }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+    min-height: max(884px, 100dvh);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  *::selection {
+    background-color: rgba(192, 193, 255, 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cosmos-secondary);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline-color: var(--cosmos-secondary);
+    box-shadow: 0 0 0 4px rgba(192, 193, 255, 0.2);
+  }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: inherit;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+@layer components {
+  .liquid-glass {
+    background: var(--glass-base);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-border-light);
+    border-left-color: var(--glass-border-light);
+  }
+
+  .liquid-glass-strong {
+    background: var(--glass-elevated);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid var(--glass-border-light);
+    border-top-color: rgba(255, 255, 255, 0.28);
+    border-left-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .nebula-glow {
+    background: radial-gradient(
+      circle at center,
+      rgba(49, 49, 192, 0.15) 0%,
+      transparent 70%
+    );
+  }
+
+  .hud-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.5),
+      transparent
+    );
+    height: 1px;
+    width: 100%;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
