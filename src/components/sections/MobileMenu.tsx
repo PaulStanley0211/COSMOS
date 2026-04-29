@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Button } from '../primitives/Button';
 import { navLinks } from '../../data/content';
 import { EASE_STANDARD } from '../../lib/motion';
+import { useBooking } from '../booking/BookingContext';
 
 type Props = {
   open: boolean;
@@ -18,6 +19,7 @@ export function MobileMenu({ open, onClose, activeHref, onNavigate }: Props) {
   const reduced = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const { openBooking } = useBooking();
 
   useEffect(() => {
     if (!open) return;
@@ -145,7 +147,10 @@ export function MobileMenu({ open, onClose, activeHref, onNavigate }: Props) {
                   variant="solid"
                   size="md"
                   className="w-full font-display text-label-sm uppercase tracking-[0.2em]"
-                  onClick={onClose}
+                  onClick={() => {
+                    onClose();
+                    openBooking();
+                  }}
                 >
                   BOOK JOURNEY
                 </Button>

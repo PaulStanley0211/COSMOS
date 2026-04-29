@@ -5,10 +5,16 @@ import { Button } from '../primitives/Button';
 import { SplitText } from '../primitives/SplitText';
 import { heroCopy, heroImage } from '../../data/content';
 import { fadeUpVariants, splitWordVariants, STAGGER, EASE_OVERSHOOT } from '../../lib/motion';
+import { useBooking } from '../booking/BookingContext';
+
+const scrollToFleet = () => {
+  document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const { openBooking } = useBooking();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
@@ -96,7 +102,7 @@ export function Hero() {
           animate="show"
         >
           <motion.div variants={wordVariants}>
-            <Button variant="glass" size="lg" className="group">
+            <Button variant="glass" size="lg" className="group" onClick={() => openBooking()}>
               {heroCopy.primaryCta}
               <Icon
                 name="arrow_forward"
@@ -105,7 +111,7 @@ export function Hero() {
             </Button>
           </motion.div>
           <motion.div variants={wordVariants}>
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" onClick={scrollToFleet}>
               {heroCopy.secondaryCta}
             </Button>
           </motion.div>

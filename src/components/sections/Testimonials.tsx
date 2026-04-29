@@ -7,10 +7,12 @@ import { MotionSection } from '../primitives/MotionSection';
 import { SplitText } from '../primitives/SplitText';
 import { testimonial, ctaCopy } from '../../data/content';
 import { fadeUpVariants, VIEWPORT } from '../../lib/motion';
+import { useBooking } from '../booking/BookingContext';
 
 export function Testimonials() {
   const reduced = useReducedMotion();
   const fade = fadeUpVariants(reduced);
+  const { openBooking } = useBooking();
 
   return (
     <section className="py-margin relative">
@@ -57,7 +59,12 @@ export function Testimonials() {
             whileInView="show"
             viewport={VIEWPORT}
           >
-            <Button variant="solid" size="lg" className="font-display tracking-[0.05em]">
+            <Button
+              variant="solid"
+              size="lg"
+              className="font-display tracking-[0.05em]"
+              onClick={() => openBooking()}
+            >
               {ctaCopy.button}
             </Button>
           </motion.div>

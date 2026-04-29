@@ -4,11 +4,13 @@ import { Icon } from '../primitives/Icon';
 import { Button } from '../primitives/Button';
 import { MobileMenu } from './MobileMenu';
 import { navLinks } from '../../data/content';
+import { useBooking } from '../booking/BookingContext';
 
 export function Header() {
   const [activeHref, setActiveHref] = useState<string>('#mission');
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const { openBooking } = useBooking();
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -62,7 +64,12 @@ export function Header() {
             })}
           </nav>
 
-          <Button variant="glass" size="sm" className="hidden md:inline-flex">
+          <Button
+            variant="glass"
+            size="sm"
+            className="hidden md:inline-flex"
+            onClick={() => openBooking()}
+          >
             BOOK JOURNEY
           </Button>
 

@@ -1,3 +1,5 @@
+import { BookingProvider } from './components/booking/BookingContext';
+import { BookingModal } from './components/booking/BookingModal';
 import { Header } from './components/sections/Header';
 import { Hero } from './components/sections/Hero';
 import { Mission } from './components/sections/Mission';
@@ -11,7 +13,7 @@ import { Footer } from './components/sections/Footer';
 
 export default function App() {
   return (
-    <>
+    <BookingProvider>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-modal focus:px-4 focus:py-2 focus:bg-primary focus:text-on-primary focus:rounded"
@@ -30,6 +32,7 @@ export default function App() {
         <Testimonials />
       </main>
       <Footer />
-    </>
+      <BookingModal />
+    </BookingProvider>
   );
 }

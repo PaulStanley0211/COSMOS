@@ -4,8 +4,9 @@ import { Icon } from '../primitives/Icon';
 import { Button } from '../primitives/Button';
 import { MotionSection } from '../primitives/MotionSection';
 import { Stagger, StaggerItem } from '../primitives/Stagger';
-import { pricingTiers, type PricingTier } from '../../data/content';
+import { pricingTiers, type PricingTier, type TierId } from '../../data/content';
 import { SPRING_CARD } from '../../lib/motion';
+import { useBooking } from '../booking/BookingContext';
 
 const cardVariants = {
   rest: { y: 0, scale: 1 },
@@ -14,6 +15,7 @@ const cardVariants = {
 
 function Tier({ tier }: { tier: PricingTier }) {
   const reduced = useReducedMotion();
+  const { openBooking } = useBooking();
 
   return (
     <StaggerItem>
@@ -58,6 +60,7 @@ function Tier({ tier }: { tier: PricingTier }) {
             variant={tier.popular ? 'solid' : 'outline'}
             size="md"
             className="mt-8 w-full font-display text-label-sm uppercase tracking-[0.2em]"
+            onClick={() => openBooking(tier.id as TierId)}
           >
             {tier.cta}
           </Button>

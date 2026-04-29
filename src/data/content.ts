@@ -150,6 +150,14 @@ export type PricingTier = {
   popular?: boolean;
 };
 
+export const tierOptions = [
+  { id: 'orbital', name: 'ORBITAL FLIGHT' },
+  { id: 'lunar', name: 'LUNAR EXPEDITION' },
+  { id: 'deep', name: 'DEEP SPACE' },
+] as const;
+
+export type TierId = (typeof tierOptions)[number]['id'];
+
 export const pricingTiers: PricingTier[] = [
   {
     id: 'orbital',
