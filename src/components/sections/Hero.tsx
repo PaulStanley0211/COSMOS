@@ -35,11 +35,14 @@ export function Hero() {
         className="absolute inset-0 z-base will-change-transform"
         aria-hidden
       >
-        <motion.img
-          src={heroImage}
-          alt="Sleek futuristic spacecraft ascending from Earth's atmosphere into deep space, glowing engine thrusters"
-          loading="eager"
-          decoding="async"
+        <motion.video
+          src="/hero-bg.mp4"
+          poster={heroImage}
+          autoPlay={!reduced}
+          loop
+          muted
+          playsInline
+          preload="auto"
           className="w-full h-full object-cover opacity-60 scale-105"
           initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, filter: 'blur(12px)' }}
           animate={reduced ? { opacity: 0.6 } : { opacity: 0.6, scale: 1.05, filter: 'blur(0px)' }}
