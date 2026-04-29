@@ -1,5 +1,14 @@
 import type { Config } from 'tailwindcss';
-import { colors, fontFamily, fontSize, spacing, borderRadius, zIndex, blur } from './src/tokens';
+import {
+  colors,
+  fontFamily,
+  fontSize,
+  spacing,
+  borderRadius,
+  zIndex,
+  blur,
+  shadow,
+} from './src/tokens';
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -14,6 +23,10 @@ export default {
       zIndex,
       backdropBlur: blur,
       blur,
+      boxShadow: shadow,
+      screens: {
+        xs: '375px',
+      },
     },
   },
   plugins: [],
