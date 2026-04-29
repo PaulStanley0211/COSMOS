@@ -14,7 +14,7 @@ function ExperienceItem({ row }: { row: ExperienceRow }) {
         <span className="font-display text-label-sm uppercase tracking-widest text-secondary">
           {row.index} / {row.category}
         </span>
-        <h3 className="font-display text-display-lg font-bold text-primary">{row.title}</h3>
+        <h2 className="font-display text-display-lg font-bold text-primary">{row.title}</h2>
         <p className="font-body text-body-lg text-primary/70">{row.body}</p>
       </div>
       <div className="flex-1 w-full">

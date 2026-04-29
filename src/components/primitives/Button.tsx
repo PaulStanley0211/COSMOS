@@ -19,9 +19,9 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: 'px-6 py-2 text-label-sm rounded-full uppercase tracking-[0.2em]',
-  md: 'px-8 py-3 text-body-md rounded-full',
-  lg: 'px-12 py-5 text-display-md rounded-full',
+  sm: 'min-h-[44px] px-6 py-2 text-label-sm rounded-full uppercase tracking-[0.2em]',
+  md: 'min-h-[44px] px-8 py-3 text-body-md rounded-full',
+  lg: 'min-h-[44px] px-12 py-5 text-display-md rounded-full',
 };
 
 export function Button({
