@@ -28,6 +28,7 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
+      style={{ position: 'relative' }}
       className="relative h-[100svh] min-h-[640px] w-full flex items-center justify-center overflow-hidden"
     >
       <motion.div
