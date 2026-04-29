@@ -1,9 +1,11 @@
 import { GlassCard } from '../primitives/GlassCard';
+import { MotionImage } from '../primitives/MotionImage';
+import { MotionSection } from '../primitives/MotionSection';
 import { experiences, type ExperienceRow } from '../../data/content';
 
 function ExperienceItem({ row }: { row: ExperienceRow }) {
   return (
-    <div
+    <MotionSection
       className={`flex flex-col items-center gap-16 ${
         row.reverse ? 'md:flex-row-reverse' : 'md:flex-row'
       }`}
@@ -17,16 +19,14 @@ function ExperienceItem({ row }: { row: ExperienceRow }) {
       </div>
       <div className="flex-1 w-full">
         <GlassCard padding="none" rounded="3xl" className="p-2">
-          <img
+          <MotionImage
             src={row.image}
             alt={row.alt}
-            loading="lazy"
-            decoding="async"
             className="rounded-2xl w-full h-80 object-cover"
           />
         </GlassCard>
       </div>
-    </div>
+    </MotionSection>
   );
 }
 

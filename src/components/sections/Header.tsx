@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Icon } from '../primitives/Icon';
 import { Button } from '../primitives/Button';
 import { navLinks } from '../../data/content';
@@ -28,17 +29,25 @@ export function Header() {
                 href={link.href}
                 onClick={() => setActiveHref(link.href)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative pb-1 transition-colors ${
+                className={`group relative pb-1 transition-colors ${
                   isActive ? 'text-primary' : 'text-primary/60 hover:text-primary'
                 }`}
               >
                 <span>{link.label}</span>
-                <span
-                  aria-hidden
-                  className={`pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-primary transition-transform duration-300 ${
-                    isActive ? 'scale-x-100' : 'scale-x-0 hover:scale-x-100'
-                  }`}
-                />
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-primary"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+                {!isActive && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-primary scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-[250ms]"
+                  />
+                )}
               </a>
             );
           })}

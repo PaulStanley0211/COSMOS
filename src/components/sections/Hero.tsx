@@ -1,55 +1,124 @@
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Icon } from '../primitives/Icon';
 import { Button } from '../primitives/Button';
 import { SplitText } from '../primitives/SplitText';
 import { heroCopy, heroImage } from '../../data/content';
+import { fadeUpVariants, splitWordVariants, STAGGER, EASE_OVERSHOOT } from '../../lib/motion';
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end start'],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['0%', '60%']);
+  const fgY = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['0%', '15%']);
+  const heroScale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [1, 1.08]);
+
+  const eyebrowVariants = fadeUpVariants(reduced);
+  const wordVariants = splitWordVariants(reduced);
+
+  const line1Words = heroCopy.line1.split(' ');
+  const totalLine1 = line1Words.length;
+
   return (
     <section
+      ref={ref}
       id="top"
       className="relative h-[100svh] min-h-[640px] w-full flex items-center justify-center overflow-hidden"
     >
-      <div className="absolute inset-0 z-base">
-        <img
+      <motion.div
+        style={{ y: bgY, scale: heroScale }}
+        className="absolute inset-0 z-base will-change-transform"
+        aria-hidden
+      >
+        <motion.img
           src={heroImage}
           alt="Sleek futuristic spacecraft ascending from Earth's atmosphere into deep space, glowing engine thrusters"
           loading="eager"
           decoding="async"
           className="w-full h-full object-cover opacity-60 scale-105"
+          initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, filter: 'blur(12px)' }}
+          animate={reduced ? { opacity: 0.6 } : { opacity: 0.6, scale: 1.05, filter: 'blur(0px)' }}
+          transition={{ duration: 1.2, ease: EASE_OVERSHOOT }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-      </div>
+      </motion.div>
 
-      <div className="relative z-raised text-center px-gutter max-w-5xl">
-        <p className="font-display text-label-sm uppercase tracking-[0.5em] text-secondary opacity-80 mb-4">
+      <motion.div
+        style={{ y: fgY }}
+        className="relative z-raised text-center px-gutter max-w-5xl will-change-transform"
+      >
+        <motion.p
+          variants={eyebrowVariants}
+          initial="hidden"
+          animate="show"
+          className="font-display text-label-sm uppercase tracking-[0.5em] text-secondary opacity-80 mb-4"
+        >
           {heroCopy.eyebrow}
-        </p>
+        </motion.p>
 
         <h1 className="font-display font-light text-primary leading-[1.1] tracking-[0.05em] text-[44px] sm:text-[56px] md:text-[64px] mb-8">
-          <SplitText text={heroCopy.line1} className="justify-center" />
+          <SplitText
+            text={heroCopy.line1}
+            className="justify-center"
+            mode="mount"
+            baseDelay={0.2}
+          />
           <SplitText
             text={heroCopy.line2}
             className="justify-center font-bold tracking-[0.2em]"
+            mode="mount"
+            baseDelay={0.2}
+            staggerStart={totalLine1}
           />
         </h1>
 
-        <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
-          <Button variant="glass" size="lg" className="group">
-            {heroCopy.primaryCta}
-            <Icon
-              name="arrow_forward"
-              className="text-2xl transition-transform group-hover:translate-x-1"
-            />
-          </Button>
-          <Button variant="ghost" size="sm">
-            {heroCopy.secondaryCta}
-          </Button>
-        </div>
-      </div>
+        <motion.div
+          className="flex flex-col md:flex-row gap-6 justify-center items-center"
+          variants={{
+            hidden: {},
+            show: {
+              transition: {
+                staggerChildren: 0.12,
+                delayChildren: 0.2 + (totalLine1 + heroCopy.line2.split(' ').length) * STAGGER.word,
+              },
+            },
+          }}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.div variants={wordVariants}>
+            <Button variant="glass" size="lg" className="group">
+              {heroCopy.primaryCta}
+              <Icon
+                name="arrow_forward"
+                className="text-2xl transition-transform group-hover:translate-x-1"
+              />
+            </Button>
+          </motion.div>
+          <motion.div variants={wordVariants}>
+            <Button variant="ghost" size="sm">
+              {heroCopy.secondaryCta}
+            </Button>
+          </motion.div>
+        </motion.div>
+      </motion.div>
 
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce" aria-hidden>
-        <Icon name="expand_more" className="text-primary/30 text-4xl" />
-      </div>
+      <motion.div
+        className="absolute bottom-10 left-1/2 -translate-x-1/2"
+        aria-hidden
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 0.8 }}
+      >
+        <span className="block animate-bounce">
+          <Icon name="expand_more" className="text-primary/30 text-4xl" />
+        </span>
+      </motion.div>
     </section>
   );
 }

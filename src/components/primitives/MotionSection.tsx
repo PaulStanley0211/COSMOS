@@ -1,13 +1,22 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion';
+import { fadeUpVariants, VIEWPORT } from '../../lib/motion';
 
-type MotionSectionProps = HTMLAttributes<HTMLElement> & {
-  children: ReactNode;
-};
+type MotionSectionProps = HTMLMotionProps<'section'> & { delay?: number };
 
-export function MotionSection({ children, className = '', ...props }: MotionSectionProps) {
+export function MotionSection({ children, delay = 0, transition, ...props }: MotionSectionProps) {
+  const reduced = useReducedMotion();
+  const variants = fadeUpVariants(reduced);
+
   return (
-    <section className={className} {...props}>
+    <motion.section
+      initial="hidden"
+      whileInView="show"
+      viewport={VIEWPORT}
+      variants={variants}
+      transition={{ ...(transition ?? {}), delay }}
+      {...props}
+    >
       {children}
-    </section>
+    </motion.section>
   );
 }

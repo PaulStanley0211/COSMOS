@@ -1,23 +1,21 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion';
+import type { ReactNode } from 'react';
+import { buttonHoverProps, linkHoverProps } from '../../lib/motion';
 
 type Variant = 'glass' | 'solid' | 'ghost' | 'outline';
 type Size = 'sm' | 'md' | 'lg';
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonProps = Omit<HTMLMotionProps<'button'>, 'children'> & {
   variant?: Variant;
   size?: Size;
   children: ReactNode;
 };
 
 const variantClasses: Record<Variant, string> = {
-  glass:
-    'liquid-glass text-primary hover:bg-white/20 transition-colors',
-  solid:
-    'bg-primary text-on-primary hover:scale-105 active:scale-95 transition-transform shadow-glow',
-  ghost:
-    'text-primary/60 hover:text-primary border-b border-white/20 hover:border-white transition-colors',
-  outline:
-    'border border-white/20 text-primary hover:bg-primary hover:text-on-primary transition-colors',
+  glass: 'liquid-glass text-primary hover:bg-white/20 transition-colors',
+  solid: 'bg-primary text-on-primary shadow-glow',
+  ghost: 'text-primary/60 hover:text-primary border-b border-white/20 hover:border-white transition-colors',
+  outline: 'border border-white/20 text-primary hover:bg-primary hover:text-on-primary transition-colors',
 };
 
 const sizeClasses: Record<Size, string> = {
@@ -34,13 +32,17 @@ export function Button({
   type,
   ...props
 }: ButtonProps) {
+  const reduced = useReducedMotion();
+  const hover = variant === 'ghost' ? linkHoverProps(reduced) : buttonHoverProps(reduced);
+
   return (
-    <button
+    <motion.button
       type={type ?? 'button'}
       className={`font-display inline-flex items-center justify-center gap-3 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      {...hover}
       {...props}
     >
       {children}
-    </button>
+    </motion.button>
   );
 }
