@@ -1,0 +1,35 @@
+{
+  "project": {
+    "id": "10587783866729264782",
+    "title": "Cosmos Cinematic Space Experience",
+    "deviceType": "MOBILE",
+    "projectType": "TEXT_TO_UI_PRO",
+    "origin": "STITCH",
+    "visibility": "PRIVATE",
+    "createTime": "2026-04-29T08:33:55.326533Z",
+    "updateTime": "2026-04-29T08:40:00.235383Z"
+  },
+  "screens": [
+    {
+      "id": "455691a61f1343e4a5e6f8eafc18b6a5",
+      "name": "projects/10587783866729264782/screens/455691a61f1343e4a5e6f8eafc18b6a5",
+      "title": "Cosmos Interstellar Landing Page",
+      "deviceType": "MOBILE",
+      "width": 780,
+      "height": 19158,
+      "htmlFile": "raw/screen.html",
+      "screenshot": "assets/screenshot.png",
+      "htmlSourceUri": "projects/10587783866729264782/files/eeb77772118f4f79bd8397cf117a3497"
+    }
+  ],
+  "screenInstances": [
+    { "id": "455691a61f1343e4a5e6f8eafc18b6a5", "type": "SCREEN", "x": 1321, "y": 44, "width": 390, "height": 9579 },
+    { "id": "assets-770ae506ac77422fb7d93a54acda6a69-1777451686685", "type": "DESIGN_SYSTEM_INSTANCE", "x": null, "y": null, "width": 960, "height": 540 }
+  ],
+  "designSystem": {
+    "assetId": "770ae506ac77422fb7d93a54acda6a69",
+    "displayName": "Cosmos Liquid Glass",
+    "version": "1",
+    "file": "raw/design-system.json"
+  }
+}
